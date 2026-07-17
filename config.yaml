@@ -1,0 +1,59 @@
+# Edge-AI Quality Inspection — MSME Configuration
+# Edit this file to match your production line.
+
+plant:
+  name: "@bhi_yantr"
+  line_id: "LINE-01"
+  operator: "Inspector"
+
+camera:
+  source: 0          # camera index from `camera-scan`, or path to a test image
+  width: 1280
+  height: 720
+  fps: 15
+  backend: dshow     # Windows: dshow | Linux: v4l2 | auto
+  warmup_frames: 5   # skip first frames (auto-exposure settle)
+  flip_horizontal: false
+
+inspection:
+  mode: "hybrid"       # onnx | classical | hybrid
+  confidence_threshold: 0.55
+  defect_classes:
+    - scratch
+    - dent
+    - discoloration
+    - missing_part
+    - crack
+  pass_threshold: 0.80   # min quality score to pass (0-1)
+  save_images: true
+  annotate: true
+
+model:
+  onnx_path: "models/defect_detector.onnx"
+  input_size: [640, 640]
+  class_names:
+    - scratch
+    - dent
+    - discoloration
+    - missing_part
+    - crack
+
+classical:
+  blur_threshold: 80.0
+  edge_density_max: 0.45
+  color_variance_min: 12.0
+  scratch_sensitivity: 0.55
+
+storage:
+  db_path: "data/inspections.db"
+  image_dir: "data/captures"
+  retention_days: 90
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  cors_origins: ["*"]
+
+alerts:
+  enabled: true
+  reject_streak_limit: 3   # alert after N consecutive rejects

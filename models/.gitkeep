@@ -1,0 +1,2 @@
+# Place your trained ONNX model here as defect_detector.onnx
+# Export with: python scripts/export_model.py --weights best.pt

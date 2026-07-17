@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edge-AI Quality Inspection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">QI</div>
+      <div>
+        <h1>Quality Inspection</h1>
+        <p id="plant-info">Loading...</p>
+      </div>
+    </div>
+    <div class="status-pill" id="system-status">● Online</div>
+  </header>
+
+  <main class="grid">
+    <section class="card inspect-panel">
+      <h2>Inspect Part</h2>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <p>Drop image here or click to upload</p>
+        <button class="btn secondary" id="camera-btn">Capture from Camera</button>
+      </div>
+      <div id="preview-area" class="preview hidden">
+        <img id="preview-img" alt="Inspection preview" />
+        <div id="verdict" class="verdict"></div>
+      </div>
+      <div id="defect-list" class="defect-list"></div>
+    </section>
+
+    <section class="card stats-panel">
+      <h2>Today's Metrics</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-value" id="stat-total">—</span>
+          <span class="stat-label">Inspected</span>
+        </div>
+        <div class="stat pass">
+          <span class="stat-value" id="stat-passed">—</span>
+          <span class="stat-label">Passed</span>
+        </div>
+        <div class="stat reject">
+          <span class="stat-value" id="stat-rejected">—</span>
+          <span class="stat-label">Rejected</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-rate">—</span>
+          <span class="stat-label">Pass Rate</span>
+        </div>
+      </div>
+      <div class="chart-section">
+        <h3>Defect Breakdown</h3>
+        <div id="defect-chart" class="bar-chart"></div>
+      </div>
+      <div class="meta-row">
+        <span>Avg Score: <strong id="stat-score">—</strong></span>
+        <span>Latency: <strong id="stat-latency">—</strong> ms</span>
+        <span>Mode: <strong id="stat-mode">—</strong></span>
+      </div>
+    </section>
+
+    <section class="card alerts-panel">
+      <h2>Alerts</h2>
+      <ul id="alerts-list" class="alerts-list">
+        <li class="empty">No active alerts</li>
+      </ul>
+    </section>
+
+    <section class="card history-panel">
+      <h2>Recent Inspections</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Result</th>
+            <th>Score</th>
+            <th>Defect</th>
+            <th>Latency</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
